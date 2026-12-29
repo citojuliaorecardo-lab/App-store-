@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha App Store — Hub de Aplicativos</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #1a2336;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 24px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--text);
+      width: 240px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 12px;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid de Apps */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: #374151;
+    }
+
+    .app-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .app-meta h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .app-tags {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tag-cat {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .app-footer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .app-footer .btn-open {
+      flex: 1;
+      background: var(--success);
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    .app-footer .btn-open:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Modais */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      font-family: monospace;
+      font-size: 0.82rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 12px;
+    }
+
+    /* Player Modal (Onde o app roda) */
+    .player-modal {
+      max-width: 960px;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .player-frame {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 600px) {
+      .search-box { width: 100%; }
+      .nav-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">🚀</div>
+        <div>
+          <h1>Minha App Store</h1>
+          <span>Plataforma Pessoal de Publicação</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <input type="text" id="search-input" class="search-box" placeholder="Buscar aplicativo..." />
+        <button class="btn-secondary" onclick="exportApps()" title="Baixar backup dos seus apps">⬇ Backup</button>
+        <button class="btn-primary" onclick="openPublishModal()">+ Publicar App</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="categories" id="category-bar">
+      <button class="cat-pill active" data-cat="Todos">Todos</button>
+      <button class="cat-pill" data-cat="Jogos">🎮 Jogos</button>
+      <button class="cat-pill" data-cat="Lógica">🧩 Lógica</button>
+      <button class="cat-pill" data-cat="Ferramentas">🛠️ Ferramentas</button>
+      <button class="cat-pill" data-cat="Educação">📚 Educação</button>
+    </div>
+
+    <div class="apps-grid" id="apps-grid"></div>
+  </main>
+
+  <!-- Modal de Publicação -->
+  <div class="modal-overlay" id="publish-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Publicar Novo Aplicativo</h2>
+        <button class="btn-secondary" onclick="closePublishModal()">✕</button>
+      </div>
+
+      <form id="publish-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ícone (Emoji)</label>
+            <input type="text" id="app-icon" value="🎮" maxlength="4" required />
+          </div>
+          <div class="form-group">
+            <label>Nome do Aplicativo</label>
+            <input type="text" id="app-name" placeholder="Ex: Xadrez Rápido" required />
+          </div>
+        </div>
+
+        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="app-category">
+              <option value="Jogos">Jogos</option>
+              <option value="Lógica">Lógica</option>
+              <option value="Ferramentas">Ferramentas</option>
+              <option value="Educação">Educação</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Versão</label>
+            <input type="text" id="app-version" value="v1.0" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Descrição curta</label>
+          <input type="text" id="app-desc" placeholder="Explique o que o aplicativo faz..." required />
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de Publicação</label>
+          <select id="app-type" onchange="toggleSourceType()">
+            <option value="html">Código HTML Completo (Roda direto na loja)</option>
+            <option value="url">Link Externo / Arquivo Local (URL)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="html-source-group">
+          <label>Cole o código HTML do seu App abaixo</label>
+          <textarea id="app-html" placeholder="<!DOCTYPE html><html>...</html>"></textarea>
+        </div>
+
+        <div class="form-group" id="url-source-group" style="display: none;">
+          <label>URL do App ou Caminho do Arquivo (ex: jogo.html ou https://...)</label>
+          <input type="text" id="app-url" placeholder="https://seusite.com/app" />
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+          <button type="button" class="btn-secondary" onclick="closePublishModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Publicar na Loja</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Executar o App -->
+  <div class="modal-overlay" id="player-modal">
+    <div class="modal player-modal">
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <h3 id="player-title">Executando App</h3>
+        <button class="btn-danger" onclick="closePlayer()">Fechar App ✕</button>
+      </div>
+      <iframe id="player-frame" class="player-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // App inicial já publicado como exemplo (O Código de Cronos)
+    const defaultApps = [
+      {
+        id: "cronos-01",
+        icon: "⏳",
+        name: "O Código de Cronos",
+        category: "Lógica",
+        version: "v1.0",
+        desc: "Jogo enigmático de 5 fases para estimular o raciocínio lógico, matemática e pensamento lateral.",
+        type: "html",
+        source: `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>body{background:#0b0e14;color:#e2e8f0;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.box{background:#151b26;padding:30px;border-radius:14px;border:1px solid #263042;max-width:440px}h2{color:#e5b84b}input{padding:10px;border-radius:8px;border:1px solid #334155;background:#0b0e14;color:#fff;text-align:center;font-size:1.1rem;margin:12px 0;width:80%}button{background:#e5b84b;color:#000;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer}#msg{margin-top:12px;font-size:0.9rem}</style></head><body><div class="box"><h2>⏳ Desafio Rápido de Cronos</h2><p>Sequência: <b>2 — 3 — 5 — 8 — 13 — [ ? ]</b><br>Qual é o próximo número?</p><input id="ans" placeholder="Digite o número"><br><button onclick="check()">Destrancar</button><div id="msg"></div></div><script>function check(){const v=document.getElementById('ans').value.trim();const m=document.getElementById('msg');if(v==='21'){m.style.color='#10b981';m.textContent='✨ Correto! Você dominou a sequência de Fibonacci!';}else{m.style.color='#ef4444';m.textContent='❌ Tente novamente! Some os dois números anteriores.';}}<\/script></body></html>`
+      },
+      {
+        id: "calc-02",
+        icon: "🧮",
+        name: "Calculadora Rápida",
+        category: "Ferramentas",
+        version: "v1.2",
+        desc: "Calculadora leve e instantânea para cálculos matemáticos do dia a dia.",
+        type: "html",
+        source: `<!DOCTYPE html><html><head><style>body{background:#0f172a;display:grid;place-items:center;height:100vh;margin:0;font-family:sans-serif}.calc{background:#1e293b;padding:20px;border-radius:16px;width:260px}input{width:100%;box-sizing:border-box;padding:14px;font-size:1.4rem;text-align:right;background:#0f172a;color:#fff;border:none;border-radius:8px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button{padding:14px;font-size:1.1rem;border:none;border-radius:8px;background:#334155;color:#fff;cursor:pointer}button:hover{background:#475569}.eq{background:#3b82f6;grid-column:span 2}</style></head><body><div class="calc"><input id="d" readonly><div class="grid"><button onclick="a('7')">7</button><button onclick="a('8')">8</button><button onclick="a('9')">9</button><button onclick="a('/')">÷</button><button onclick="a('4')">4</button><button onclick="a('5')">5</button><button onclick="a('6')">6</button><button onclick="a('*')">×</button><button onclick="a('1')">1</button><button onclick="a('2')">2</button><button onclick="a('3')">3</button><button onclick="a('-')">-</button><button onclick="c()">C</button><button onclick="a('0')">0</button><button class="eq" onclick="r()">=</button><button onclick="a('+')">+</button></div></div><script>const d=document.getElementById('d');const a=v=>d.value+=v;const c=()=>d.value='';const r=()=>{try{d.value=eval(d.value)}catch{d.value='Erro'}};<\/script></body></html>`
+      }
+    ];
+
+    let apps = JSON.parse(localStorage.getItem("minha_app_store_v1")) || defaultApps;
+    let activeCategory = "Todos";
+    let searchQuery = "";
+
+    function saveApps() {
+      localStorage.setItem("minha_app_store_v1", JSON.stringify(apps));
+    }
+
+    function renderApps() {
+      const grid = document.getElementById("apps-grid");
+      grid.innerHTML = "";
+
+      const filtered = apps.filter(app => {
+        const matchCat = activeCategory === "Todos" || app.category === activeCategory;
+        const matchSearch =
+          app.name.toLowerCase().includes(searchQuery) ||
+          app.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum aplicativo encontrado</h3>
+            <p style="margin-top:8px;">Clique em <b>"+ Publicar App"</b> para adicionar o seu primeiro aplicativo aqui.</p>
+          </div>`;
+        return;
+      }
+
+      filtered.forEach(app => {
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.innerHTML = `
+          <div>
+            <div class="app-header">
+              <div class="app-icon">${app.icon}</div>
+              <div class="app-meta">
+                <h3>${app.name}</h3>
+                <div class="app-tags">
+                  <span class="tag-cat">${app.category}</span>
+                  <span>${app.version}</span>
+                </div>
+              </div>
+            </div>
+            <p class="app-desc">${app.desc}</p>
+          </div>
+          <div class="app-footer">
+            <button class="btn-open" onclick="launchApp('${app.id}')">▶ Abrir App</button>
+            <button class="btn-danger" onclick="deleteApp('${app.id}')" title="Remover aplicativo">🗑️</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Abrir / Executar App
+    function launchApp(id) {
+      const app = apps.find(a => a.id === id);
+      if (!app) return;
+
+      const modal = document.getElementById("player-modal");
+      const frame = document.getElementById("player-frame");
+      document.getElementById("player-title").textContent = `${app.icon} ${app.name} (${app.version})`;
+
+      if (app.type === "html") {
+        frame.removeAttribute("src");
+        frame.srcdoc = app.source;
+      } else {
+        frame.removeAttribute("srcdoc");
+        frame.src = app.source;
+      }
+
+      modal.classList.add("open");
+    }
+
+    function closePlayer() {
+      const modal = document.getElementById("player-modal");
+      const frame = document.getElementById("player-frame");
+      modal.classList.remove("open");
+      frame.srcdoc = "";
+      frame.src = "about:blank";
+    }
+
+    // Publicar Novo App
+    function openPublishModal() {
+      document.getElementById("publish-modal").classList.add("open");
+    }
+
+    function closePublishModal() {
+      document.getElementById("publish-modal").classList.remove("open");
+      document.getElementById("publish-form").reset();
+      toggleSourceType();
+    }
+
+    function toggleSourceType() {
+      const type = document.getElementById("app-type").value;
+      document.getElementById("html-source-group").style.display = type === "html" ? "block" : "none";
+      document.getElementById("url-source-group").style.display = type === "url" ? "block" : "none";
+    }
+
+    document.getElementById("publish-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const type = document.getElementById("app-type").value;
+      const source = type === "html"
+        ? document.getElementById("app-html").value.trim()
+        : document.getElementById("app-url").value.trim();
+
+      if (!source) {
+        alert("Por favor, insira o código HTML ou o link do aplicativo.");
+        return;
+      }
+
+      const newApp = {
+        id: "app-" + Date.now(),
+        icon: document.getElementById("app-icon").value || "📦",
+        name: document.getElementById("app-name").value.trim(),
+        category: document.getElementById("app-category").value,
+        version: document.getElementById("app-version").value.trim() || "v1.0",
+        desc: document.getElementById("app-desc").value.trim(),
+        type,
+        source
+      };
+
+      apps.unshift(newApp);
+      saveApps();
+      renderApps();
+      closePublishModal();
+    });
+
+    function deleteApp(id) {
+      if (confirm("Tem certeza que deseja remover este aplicativo da sua loja?")) {
+        apps = apps.filter(a => a.id !== id);
+        saveApps();
+        renderApps();
+      }
+    }
+
+    // Exportar Backup JSON
+    function exportApps() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(apps, null, 2));
+      const dl = document.createElement("a");
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", "minha-app-store-backup.json");
+      dl.click();
+    }
+
+    // Filtros e Busca
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
