@@ -32,9 +32,8 @@
       min-height: 100vh;
     }
 
-    /* Navbar */
     header {
-      background: rgba(17, 24, 39, 0.85);
+      background: rgba(17, 24, 39, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -70,16 +69,8 @@
       font-weight: bold;
     }
 
-    .brand h1 {
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-    }
-
-    .brand span {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: block;
-    }
+    .brand h1 { font-size: 1.25rem; letter-spacing: -0.5px; }
+    .brand span { font-size: 0.78rem; color: var(--muted); display: block; }
 
     .nav-actions {
       display: flex;
@@ -98,9 +89,7 @@
       outline: none;
     }
 
-    .search-box:focus {
-      border-color: var(--primary);
-    }
+    .search-box:focus { border-color: var(--primary); }
 
     button {
       cursor: pointer;
@@ -112,24 +101,22 @@
       transition: all 0.2s;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-secondary {
       background: var(--surface-hover);
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .btn-secondary:hover { border-color: var(--muted); }
 
-    .btn-secondary:hover {
-      border-color: var(--muted);
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
     }
+    .btn-warning:hover { background: var(--accent); color: #111827; }
 
     .btn-danger {
       background: rgba(239, 68, 68, 0.15);
@@ -137,20 +124,30 @@
       border: 1px solid rgba(239, 68, 68, 0.4);
       padding: 8px 12px;
     }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
 
-    .btn-danger:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    /* Main Content */
     main {
       max-width: 1200px;
       margin: 0 auto;
       padding: 28px 24px;
     }
 
-    /* Categories */
+    .policy-banner {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(245, 158, 11, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .policy-banner strong { color: #fcd34d; }
+
     .categories {
       display: flex;
       gap: 10px;
@@ -175,10 +172,9 @@
       border-color: var(--primary);
     }
 
-    /* Grid de Apps */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 20px;
     }
 
@@ -217,16 +213,14 @@
       flex-shrink: 0;
     }
 
-    .app-meta h3 {
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
+    .app-meta h3 { font-size: 1.1rem; margin-bottom: 4px; }
 
     .app-tags {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
@@ -237,12 +231,28 @@
       border-radius: 6px;
     }
 
+    .tag-status {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .status-free { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .status-paid { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+    .status-expired { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
     .app-desc {
       color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       flex-grow: 1;
+    }
+
+    .app-author {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
     }
 
     .app-footer {
@@ -257,16 +267,12 @@
       color: #052e16;
       font-weight: 700;
     }
+    .app-footer .btn-open:hover { filter: brightness(1.1); }
 
-    .app-footer .btn-open:hover {
-      filter: brightness(1.1);
-    }
-
-    /* Modais */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       justify-content: center;
@@ -275,16 +281,14 @@
       z-index: 100;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
@@ -299,10 +303,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .form-group {
-      margin-bottom: 16px;
-    }
-
+    .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
       font-size: 0.85rem;
@@ -335,7 +336,30 @@
       gap: 12px;
     }
 
-    /* Player Modal (Onde o app roda) */
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .code-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px dashed var(--accent);
+      color: #fde68a;
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
     .player-modal {
       max-width: 960px;
       height: 85vh;
@@ -360,8 +384,8 @@
     }
 
     @media (max-width: 600px) {
-      .search-box { width: 100%; }
-      .nav-actions { width: 100%; }
+      .search-box, .nav-actions { width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -373,19 +397,27 @@
         <div class="brand-logo">🚀</div>
         <div>
           <h1>Minha App Store</h1>
-          <span>Plataforma Pessoal de Publicação</span>
+          <span>Plataforma de Apps • e-Mola: 862272703</span>
         </div>
       </div>
 
       <div class="nav-actions">
-        <input type="text" id="search-input" class="search-box" placeholder="Buscar aplicativo..." />
-        <button class="btn-secondary" onclick="exportApps()" title="Baixar backup dos seus apps">⬇ Backup</button>
+        <input type="text" id="search-input" class="search-box" placeholder="Buscar aplicativo ou criador..." />
+        <button class="btn-secondary" onclick="openBillingModal()">💳 Cobrança e Códigos</button>
+        <button class="btn-secondary" onclick="exportApps()" title="Baixar backup dos apps">⬇ Backup</button>
         <button class="btn-primary" onclick="openPublishModal()">+ Publicar App</button>
       </div>
     </div>
   </header>
 
   <main>
+    <div class="policy-banner">
+      <div>
+        <strong>Política de Publicação:</strong> Criadores externos têm <strong>10 meses grátis</strong>. Após o ciclo de cobrança (configurável até <strong>10 anos</strong> no painel), taxa de <strong>500 MT</strong> via <strong>e-Mola 862272703</strong> com código de confirmação.
+      </div>
+      <span id="store-stats" style="color: var(--muted); font-size: 0.82rem;"></span>
+    </div>
+
     <div class="categories" id="category-bar">
       <button class="cat-pill active" data-cat="Todos">Todos</button>
       <button class="cat-pill" data-cat="Jogos">🎮 Jogos</button>
@@ -401,7 +433,7 @@
   <div class="modal-overlay" id="publish-modal">
     <div class="modal">
       <div class="modal-header">
-        <h2>Publicar Novo Aplicativo</h2>
+        <h2>Publicar Aplicativo (Próprio ou Externo)</h2>
         <button class="btn-secondary" onclick="closePublishModal()">✕</button>
       </div>
 
@@ -414,6 +446,20 @@
           <div class="form-group">
             <label>Nome do Aplicativo</label>
             <input type="text" id="app-name" placeholder="Ex: Xadrez Rápido" required />
+          </div>
+        </div>
+
+        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-group">
+            <label>Tipo de Criador</label>
+            <select id="app-publisher-type">
+              <option value="external">Criador Externo (10 meses grátis → 500 MT)</option>
+              <option value="owner">Dono da Loja (Isento)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nome / Contacto do Criador</label>
+            <input type="text" id="app-author" placeholder="Ex: Dev Maputo / 84xxxxxxx" required />
           </div>
         </div>
 
@@ -464,6 +510,46 @@
     </div>
   </div>
 
+  <!-- Modal de Cobrança e Códigos de Confirmação -->
+  <div class="modal-overlay" id="billing-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>💳 Cobrança e-Mola & Código de Permissão</h2>
+        <button class="btn-secondary" onclick="closeBillingModal()">✕</button>
+      </div>
+
+      <div class="info-box">
+        <div><strong>Conta e-Mola oficial:</strong> <code>862272703</code></div>
+        <div><strong>Taxa após carência:</strong> <code>500 MT</code></div>
+        <div><strong>Carência inicial:</strong> <code>10 meses gratuitos</code> (ciclo de cobrança padrão configurável para teste até 10 anos).</div>
+      </div>
+
+      <div class="form-group">
+        <label>Selecionar Aplicativo</label>
+        <select id="billing-app-select" onchange="updateBillingView()"></select>
+      </div>
+
+      <div id="billing-status-box" class="info-box"></div>
+
+      <div class="form-group">
+        <label>1. Gerar Código de Confirmação (após pagamento de 500 MT no e-Mola 862272703)</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-warning" onclick="generateConfirmationCode()">Gerar Código</button>
+          <button type="button" class="btn-secondary" onclick="simulateCycleExpiry()">Simular Vencimento (Teste)</button>
+        </div>
+        <div id="generated-code-output"></div>
+      </div>
+
+      <div class="form-group">
+        <label>2. Validar Código e Confirmar Permissão</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="confirm-code-input" placeholder="Ex: EMOLA-8622-XXXX" />
+          <button type="button" class="btn-primary" onclick="confirmAppPermission()">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal para Executar o App -->
   <div class="modal-overlay" id="player-modal">
     <div class="modal player-modal">
@@ -476,78 +562,164 @@
   </div>
 
   <script>
-    // App inicial já publicado como exemplo (O Código de Cronos)
+    const EMOLA_NUMBER = "862272703";
+    const FEE_MT = 500;
+    const FREE_MONTHS = 10;
+    const BILLING_CYCLE_DAYS = 365 * 10; // 10 anos após o período inicial de 10 meses
+    const STORAGE_KEY = "minha_app_store_v2";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    function addMonths(date, months) {
+      const d = new Date(date);
+      d.setMonth(d.getMonth() + months);
+      return d.getTime();
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    const now = Date.now();
     const defaultApps = [
       {
         id: "cronos-01",
         icon: "⏳",
         name: "O Código de Cronos",
+        author: "Equipe Oficial",
+        publisherType: "owner",
         category: "Lógica",
         version: "v1.0",
         desc: "Jogo enigmático de 5 fases para estimular o raciocínio lógico, matemática e pensamento lateral.",
         type: "html",
+        createdAt: now,
+        freeUntil: addMonths(now, FREE_MONTHS),
+        paidUntil: null,
+        pendingCode: null,
         source: `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>body{background:#0b0e14;color:#e2e8f0;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;text-align:center}.box{background:#151b26;padding:30px;border-radius:14px;border:1px solid #263042;max-width:440px}h2{color:#e5b84b}input{padding:10px;border-radius:8px;border:1px solid #334155;background:#0b0e14;color:#fff;text-align:center;font-size:1.1rem;margin:12px 0;width:80%}button{background:#e5b84b;color:#000;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer}#msg{margin-top:12px;font-size:0.9rem}</style></head><body><div class="box"><h2>⏳ Desafio Rápido de Cronos</h2><p>Sequência: <b>2 — 3 — 5 — 8 — 13 — [ ? ]</b><br>Qual é o próximo número?</p><input id="ans" placeholder="Digite o número"><br><button onclick="check()">Destrancar</button><div id="msg"></div></div><script>function check(){const v=document.getElementById('ans').value.trim();const m=document.getElementById('msg');if(v==='21'){m.style.color='#10b981';m.textContent='✨ Correto! Você dominou a sequência de Fibonacci!';}else{m.style.color='#ef4444';m.textContent='❌ Tente novamente! Some os dois números anteriores.';}}<\/script></body></html>`
       },
       {
         id: "calc-02",
         icon: "🧮",
         name: "Calculadora Rápida",
+        author: "Comunidade",
+        publisherType: "external",
         category: "Ferramentas",
         version: "v1.2",
         desc: "Calculadora leve e instantânea para cálculos matemáticos do dia a dia.",
         type: "html",
+        createdAt: now,
+        freeUntil: addMonths(now, FREE_MONTHS),
+        paidUntil: null,
+        pendingCode: null,
         source: `<!DOCTYPE html><html><head><style>body{background:#0f172a;display:grid;place-items:center;height:100vh;margin:0;font-family:sans-serif}.calc{background:#1e293b;padding:20px;border-radius:16px;width:260px}input{width:100%;box-sizing:border-box;padding:14px;font-size:1.4rem;text-align:right;background:#0f172a;color:#fff;border:none;border-radius:8px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button{padding:14px;font-size:1.1rem;border:none;border-radius:8px;background:#334155;color:#fff;cursor:pointer}button:hover{background:#475569}.eq{background:#3b82f6;grid-column:span 2}</style></head><body><div class="calc"><input id="d" readonly><div class="grid"><button onclick="a('7')">7</button><button onclick="a('8')">8</button><button onclick="a('9')">9</button><button onclick="a('/')">÷</button><button onclick="a('4')">4</button><button onclick="a('5')">5</button><button onclick="a('6')">6</button><button onclick="a('*')">×</button><button onclick="a('1')">1</button><button onclick="a('2')">2</button><button onclick="a('3')">3</button><button onclick="a('-')">-</button><button onclick="c()">C</button><button onclick="a('0')">0</button><button class="eq" onclick="r()">=</button><button onclick="a('+')">+</button></div></div><script>const d=document.getElementById('d');const a=v=>d.value+=v;const c=()=>d.value='';const r=()=>{try{d.value=eval(d.value)}catch{d.value='Erro'}};<\/script></body></html>`
       }
     ];
 
-    let apps = JSON.parse(localStorage.getItem("minha_app_store_v1")) || defaultApps;
+    function loadApps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultApps;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultApps;
+      } catch {
+        return defaultApps;
+      }
+    }
+
+    let apps = loadApps();
     let activeCategory = "Todos";
     let searchQuery = "";
 
     function saveApps() {
-      localStorage.setItem("minha_app_store_v1", JSON.stringify(apps));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+    }
+
+    function getAppAccessStatus(app) {
+      if (app.publisherType === "owner") {
+        return { allowed: true, label: "Oficial", css: "status-free", detail: "Isento de taxa" };
+      }
+      const current = Date.now();
+      if (app.paidUntil && current <= app.paidUntil) {
+        return {
+          allowed: true,
+          label: "Ativo (Pago)",
+          css: "status-paid",
+          detail: `Válido até ${new Date(app.paidUntil).toLocaleDateString("pt-MZ")}`
+        };
+      }
+      if (app.freeUntil && current <= app.freeUntil) {
+        return {
+          allowed: true,
+          label: "10 Meses Grátis",
+          css: "status-free",
+          detail: `Grátis até ${new Date(app.freeUntil).toLocaleDateString("pt-MZ")}`
+        };
+      }
+      return {
+        allowed: false,
+        label: "Taxa 500 MT Pendente",
+        css: "status-expired",
+        detail: `Pague ${FEE_MT} MT no e-Mola ${EMOLA_NUMBER}`
+      };
     }
 
     function renderApps() {
       const grid = document.getElementById("apps-grid");
+      const stats = document.getElementById("store-stats");
       grid.innerHTML = "";
 
       const filtered = apps.filter(app => {
         const matchCat = activeCategory === "Todos" || app.category === activeCategory;
         const matchSearch =
           app.name.toLowerCase().includes(searchQuery) ||
-          app.desc.toLowerCase().includes(searchQuery);
+          app.desc.toLowerCase().includes(searchQuery) ||
+          (app.author || "").toLowerCase().includes(searchQuery);
         return matchCat && matchSearch;
       });
+
+      const pendingCount = apps.filter(a => !getAppAccessStatus(a).allowed).length;
+      stats.textContent = `${apps.length} apps • ${pendingCount} pendente(s) de taxa`;
 
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
             <h3>Nenhum aplicativo encontrado</h3>
-            <p style="margin-top:8px;">Clique em <b>"+ Publicar App"</b> para adicionar o seu primeiro aplicativo aqui.</p>
+            <p style="margin-top:8px;">Clique em <b>"+ Publicar App"</b> para adicionar um aplicativo.</p>
           </div>`;
         return;
       }
 
       filtered.forEach(app => {
+        const status = getAppAccessStatus(app);
         const card = document.createElement("div");
         card.className = "app-card";
         card.innerHTML = `
           <div>
             <div class="app-header">
-              <div class="app-icon">${app.icon}</div>
+              <div class="app-icon">${escapeHtml(app.icon)}</div>
               <div class="app-meta">
-                <h3>${app.name}</h3>
+                <h3>${escapeHtml(app.name)}</h3>
                 <div class="app-tags">
-                  <span class="tag-cat">${app.category}</span>
-                  <span>${app.version}</span>
+                  <span class="tag-cat">${escapeHtml(app.category)}</span>
+                  <span class="tag-status ${status.css}">${escapeHtml(status.label)}</span>
+                  <span>${escapeHtml(app.version)}</span>
                 </div>
               </div>
             </div>
-            <p class="app-desc">${app.desc}</p>
+            <p class="app-desc">${escapeHtml(app.desc)}</p>
+            <div class="app-author">Criador: <b>${escapeHtml(app.author || "Anónimo")}</b> • ${escapeHtml(status.detail)}</div>
           </div>
           <div class="app-footer">
-            <button class="btn-open" onclick="launchApp('${app.id}')">▶ Abrir App</button>
+            ${
+              status.allowed
+                ? `<button class="btn-open" onclick="launchApp('${app.id}')">▶ Abrir App</button>`
+                : `<button class="btn-warning" style="flex:1" onclick="openBillingModal('${app.id}')">💳 Pagar 500 MT / Código</button>`
+            }
             <button class="btn-danger" onclick="deleteApp('${app.id}')" title="Remover aplicativo">🗑️</button>
           </div>
         `;
@@ -555,10 +727,15 @@
       });
     }
 
-    // Abrir / Executar App
     function launchApp(id) {
       const app = apps.find(a => a.id === id);
       if (!app) return;
+
+      const status = getAppAccessStatus(app);
+      if (!status.allowed) {
+        openBillingModal(id);
+        return;
+      }
 
       const modal = document.getElementById("player-modal");
       const frame = document.getElementById("player-frame");
@@ -583,7 +760,6 @@
       frame.src = "about:blank";
     }
 
-    // Publicar Novo App
     function openPublishModal() {
       document.getElementById("publish-modal").classList.add("open");
     }
@@ -613,14 +789,21 @@
         return;
       }
 
+      const createdAt = Date.now();
       const newApp = {
-        id: "app-" + Date.now(),
-        icon: document.getElementById("app-icon").value || "📦",
+        id: "app-" + createdAt,
+        icon: document.getElementById("app-icon").value.trim() || "📦",
         name: document.getElementById("app-name").value.trim(),
+        author: document.getElementById("app-author").value.trim() || "Criador Externo",
+        publisherType: document.getElementById("app-publisher-type").value,
         category: document.getElementById("app-category").value,
         version: document.getElementById("app-version").value.trim() || "v1.0",
         desc: document.getElementById("app-desc").value.trim(),
         type,
+        createdAt,
+        freeUntil: addMonths(createdAt, FREE_MONTHS),
+        paidUntil: null,
+        pendingCode: null,
         source
       };
 
@@ -631,14 +814,102 @@
     });
 
     function deleteApp(id) {
-      if (confirm("Tem certeza que deseja remover este aplicativo da sua loja?")) {
+      if (confirm("Tem certeza que deseja remover este aplicativo da loja?")) {
         apps = apps.filter(a => a.id !== id);
         saveApps();
         renderApps();
       }
     }
 
-    // Exportar Backup JSON
+    // Cobrança e-Mola + Código de Confirmação
+    function openBillingModal(selectedId = null) {
+      const select = document.getElementById("billing-app-select");
+      select.innerHTML = apps.map(app =>
+        `<option value="${app.id}">${escapeHtml(app.icon)} ${escapeHtml(app.name)} (${escapeHtml(app.author || "Sem autor")})</option>`
+      ).join("");
+
+      if (selectedId && apps.some(a => a.id === selectedId)) {
+        select.value = selectedId;
+      }
+
+      document.getElementById("confirm-code-input").value = "";
+      document.getElementById("generated-code-output").innerHTML = "";
+      updateBillingView();
+      document.getElementById("billing-modal").classList.add("open");
+    }
+
+    function closeBillingModal() {
+      document.getElementById("billing-modal").classList.remove("open");
+    }
+
+    function updateBillingView() {
+      const id = document.getElementById("billing-app-select").value;
+      const app = apps.find(a => a.id === id);
+      const box = document.getElementById("billing-status-box");
+      if (!app) return;
+
+      const status = getAppAccessStatus(app);
+      box.innerHTML = `
+        <div><strong>App:</strong> ${escapeHtml(app.name)}</div>
+        <div><strong>Status atual:</strong> <span class="tag-status ${status.css}">${escapeHtml(status.label)}</span></div>
+        <div><strong>Detalhes:</strong> ${escapeHtml(status.detail)}</div>
+        <div><strong>Código pendente:</strong> <code>${escapeHtml(app.pendingCode || "Nenhum gerado")}</code></div>
+      `;
+    }
+
+    function generateConfirmationCode() {
+      const id = document.getElementById("billing-app-select").value;
+      const app = apps.find(a => a.id === id);
+      if (!app) return;
+
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const suffix = app.id.slice(-3).toUpperCase();
+      const code = `EMOLA-8622-${rand}-${suffix}`;
+
+      app.pendingCode = code;
+      saveApps();
+      updateBillingView();
+
+      document.getElementById("generated-code-output").innerHTML = `
+        <div class="code-badge">${escapeHtml(code)}</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+          Envie/confirme o pagamento de <b>${FEE_MT} MT</b> para <b>${EMOLA_NUMBER}</b> e valide este código abaixo.
+        </div>
+      `;
+    }
+
+    function simulateCycleExpiry() {
+      const id = document.getElementById("billing-app-select").value;
+      const app = apps.find(a => a.id === id);
+      if (!app) return;
+
+      app.publisherType = "external";
+      app.freeUntil = Date.now() - DAY_MS;
+      app.paidUntil = Date.now() - DAY_MS;
+      saveApps();
+      renderApps();
+      updateBillingView();
+    }
+
+    function confirmAppPermission() {
+      const id = document.getElementById("billing-app-select").value;
+      const app = apps.find(a => a.id === id);
+      const inputCode = document.getElementById("confirm-code-input").value.trim().toUpperCase();
+      if (!app) return;
+
+      if (!app.pendingCode || inputCode !== app.pendingCode) {
+        alert("Código de confirmação inválido. Gere um código primeiro e confira os caracteres.");
+        return;
+      }
+
+      app.paidUntil = Date.now() + (BILLING_CYCLE_DAYS * DAY_MS);
+      app.pendingCode = null;
+      saveApps();
+      renderApps();
+      updateBillingView();
+      alert(`Permissão confirmada para "${app.name}"! Taxa de ${FEE_MT} MT registada.`);
+    }
+
     function exportApps() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(apps, null, 2));
       const dl = document.createElement("a");
@@ -647,6 +918,22 @@
       dl.click();
     }
 
-    // Filtros e Busca
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value.toLowerCase().trim();
+      renderApps();
+    });
+
+    document.getElementById("category-bar").addEventListener("click", (e) => {
+      const pill = e.target.closest(".cat-pill");
+      if (!pill) return;
+
+      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeCategory = pill.dataset.cat;
+      renderApps();
+    });
+
+    renderApps();
+  </script>
+</body>
+</html>
