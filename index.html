@@ -6,16 +6,17 @@
   <title>Minha App Store — Hub de Aplicativos</title>
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-hover: #1a2336;
-      --border: #1f2937;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #f59e0b;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --success: #10b981;
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.86);
+      --surface-elevated: #131c31;
+      --border: rgba(148, 163, 184, 0.16);
+      --primary: #38bdf8;
+      --primary-strong: #0284c7;
+      --accent: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -27,14 +28,56 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.16), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
+    /* Boas-vindas ao abrir */
+    .welcome-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      max-width: 400px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    .welcome-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .welcome-toast h4 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .welcome-toast p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     header {
-      background: rgba(17, 24, 39, 0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -43,7 +86,7 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -59,17 +102,17 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, var(--primary), #8b5cf6);
-      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 1.3rem;
-      font-weight: bold;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
     }
 
-    .brand h1 { font-size: 1.25rem; letter-spacing: -0.5px; }
+    .brand h1 { font-size: 1.25rem; letter-spacing: -0.4px; }
     .brand span { font-size: 0.78rem; color: var(--muted); display: block; }
 
     .nav-actions {
@@ -80,12 +123,12 @@
     }
 
     .search-box {
-      background: var(--bg);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 16px;
       color: var(--text);
-      width: 240px;
+      width: 245px;
       outline: none;
     }
 
@@ -94,59 +137,81 @@
     button {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px 16px;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
     }
 
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #04101c;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     .btn-secondary {
-      background: var(--surface-hover);
+      background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--muted); }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 8px 12px;
+    }
+    .btn-success:hover { background: var(--success); color: #052e16; }
 
     .btn-warning {
       background: rgba(245, 158, 11, 0.16);
       color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 8px 12px;
     }
-    .btn-warning:hover { background: var(--accent); color: #111827; }
+    .btn-warning:hover { background: var(--warning); color: #1c1917; }
 
     .btn-danger {
       background: rgba(239, 68, 68, 0.15);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.35);
       padding: 8px 12px;
     }
     .btn-danger:hover { background: var(--danger); color: #fff; }
 
     main {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 28px 24px 60px;
     }
 
-    .policy-banner {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(245, 158, 11, 0.1));
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
     }
 
-    .policy-banner strong { color: #fcd34d; }
+    .hero-banner h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .hero-banner p { color: var(--muted); font-size: 0.92rem; }
+
+    .pill-free {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
 
     .categories {
       display: flex;
@@ -168,7 +233,7 @@
 
     .cat-pill.active, .cat-pill:hover {
       background: var(--primary);
-      color: #fff;
+      color: #04101c;
       border-color: var(--primary);
     }
 
@@ -181,17 +246,18 @@
     .app-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
     .app-card:hover {
-      transform: translateY(-3px);
-      border-color: #374151;
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55);
     }
 
     .app-header {
@@ -204,7 +270,7 @@
     .app-icon {
       width: 56px;
       height: 56px;
-      border-radius: 14px;
+      border-radius: 15px;
       background: linear-gradient(135deg, #1e293b, #0f172a);
       border: 1px solid var(--border);
       display: grid;
@@ -213,7 +279,7 @@
       flex-shrink: 0;
     }
 
-    .app-meta h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .app-meta h3 { font-size: 1.1rem; margin-bottom: 5px; }
 
     .app-tags {
       display: flex;
@@ -225,8 +291,8 @@
     }
 
     .tag-cat {
-      background: rgba(59, 130, 246, 0.15);
-      color: #93c5fd;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
       padding: 2px 8px;
       border-radius: 6px;
     }
@@ -237,9 +303,9 @@
       font-weight: 600;
     }
 
-    .status-free { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .status-paid { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
-    .status-expired { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .status-approved { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .status-pending { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .status-rejected { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
 
     .app-desc {
       color: var(--muted);
@@ -263,17 +329,16 @@
 
     .app-footer .btn-open {
       flex: 1;
-      background: var(--success);
+      background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #052e16;
       font-weight: 700;
     }
-    .app-footer .btn-open:hover { filter: brightness(1.1); }
 
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
       display: none;
       justify-content: center;
       align-items: center;
@@ -284,11 +349,11 @@
     .modal-overlay.open { display: flex; }
 
     .modal {
-      background: var(--surface);
+      background: #0f172a;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       width: 100%;
-      max-width: 600px;
+      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
@@ -329,32 +394,27 @@
       gap: 12px;
     }
 
-    .info-box {
+    .review-item {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      line-height: 1.5;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .code-badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px dashed var(--accent);
-      color: #fde68a;
-      font-family: monospace;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 1px;
+    .review-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .player-modal {
-      max-width: 960px;
+      max-width: 980px;
       height: 85vh;
       display: flex;
       flex-direction: column;
@@ -379,25 +439,34 @@
     @media (max-width: 600px) {
       .search-box, .nav-actions { width: 100%; }
       .form-row { grid-template-columns: 1fr; }
+      .welcome-toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
     }
   </style>
 </head>
 <body>
 
+  <div class="welcome-toast" id="welcome-toast">
+    <div style="font-size: 1.5rem;">👋</div>
+    <div style="flex: 1;">
+      <h4>Bem-vindo à Minha App Store!</h4>
+      <p>Explore aplicativos por link e publique os seus gratuitamente. Novos envios passam pela revisão da administração.</p>
+    </div>
+    <button class="btn-secondary" style="padding: 4px 9px;" onclick="dismissWelcome()">✕</button>
+  </div>
+
   <header>
     <div class="nav-container">
       <div class="brand">
-        <div class="brand-logo">🚀</div>
+        <div class="brand-logo">✨</div>
         <div>
           <h1>Minha App Store</h1>
-          <span id="header-billing-info">Plataforma de Apps • e-Mola: 862272703</span>
+          <span>Hub de Aplicativos • Publicação Gratuita</span>
         </div>
       </div>
 
       <div class="nav-actions">
-        <input type="text" id="search-input" class="search-box" placeholder="Buscar aplicativo ou criador..." />
-        <button class="btn-secondary" onclick="openAdminGate()">🔐 Admin Valores</button>
-        <button class="btn-secondary" onclick="openBillingModal()">💳 Cobrança e Códigos</button>
+        <input type="text" id="search-input" class="search-box" placeholder="Buscar app ou criador..." />
+        <button class="btn-secondary" onclick="openAdminGate()">🛡️ Revisão Admin</button>
         <button class="btn-secondary" onclick="exportApps()" title="Baixar backup dos apps">⬇ Backup</button>
         <button class="btn-primary" onclick="openPublishModal()">+ Publicar App</button>
       </div>
@@ -405,7 +474,16 @@
   </header>
 
   <main>
-    <div class="policy-banner" id="policy-banner"></div>
+    <section class="hero-banner">
+      <div>
+        <h2>Seja bem-vindo à loja de aplicativos</h2>
+        <p>Envie o link do seu app gratuitamente. Cada envio é revisado antes de ficar disponível para todos.</p>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <span class="pill-free">100% Gratuito</span>
+        <span id="store-stats" style="color: var(--muted); font-size: 0.85rem;"></span>
+      </div>
+    </section>
 
     <div class="categories" id="category-bar">
       <button class="cat-pill active" data-cat="Todos">Todos</button>
@@ -418,16 +496,16 @@
     <div class="apps-grid" id="apps-grid"></div>
   </main>
 
-  <!-- Modal de Autenticação do Administrador -->
+  <!-- Modal de Senha do Administrador -->
   <div class="modal-overlay" id="admin-auth-modal">
-    <div class="modal" style="max-width: 430px;">
+    <div class="modal" style="max-width: 420px;">
       <div class="modal-header">
-        <h2>🔐 Acesso Administrativo</h2>
+        <h2>🛡️ Acesso à Revisão</h2>
         <button class="btn-secondary" onclick="closeAdminAuthModal()">✕</button>
       </div>
       <form id="admin-auth-form">
         <div class="form-group">
-          <label>Digite o código de administrador para ajustar os valores</label>
+          <label>Digite o código de administrador</label>
           <input type="password" id="admin-code-input" placeholder="Código de acesso" required autocomplete="off" />
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end;">
@@ -438,51 +516,23 @@
     </div>
   </div>
 
-  <!-- Página / Modal de Ajuste de Valores (Admin) -->
+  <!-- Painel de Revisão de Aplicativos -->
   <div class="modal-overlay" id="admin-panel-modal">
     <div class="modal">
       <div class="modal-header">
-        <h2>⚙️ Painel Admin — Valores Após 10 Meses</h2>
+        <h2>🛡️ Painel de Revisão de Aplicativos</h2>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn-danger" onclick="lockAdminSession()">Sair</button>
           <button class="btn-secondary" onclick="closeAdminPanelModal()">✕</button>
         </div>
       </div>
-
-      <form id="admin-settings-form">
-        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="form-group">
-            <label>Valor da Taxa (MT)</label>
-            <input type="number" id="cfg-fee-mt" min="0" step="1" required />
-          </div>
-          <div class="form-group">
-            <label>Conta e-Mola Oficial</label>
-            <input type="text" id="cfg-emola" required />
-          </div>
-        </div>
-
-        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="form-group">
-            <label>Carência Inicial (Meses Grátis)</label>
-            <input type="number" id="cfg-free-months" min="0" max="120" required />
-          </div>
-          <div class="form-group">
-            <label>Validade Após Pagamento (Anos)</label>
-            <input type="number" id="cfg-cycle-years" min="1" max="50" required />
-          </div>
-        </div>
-
-        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
-          <button type="button" class="btn-secondary" onclick="closeAdminPanelModal()">Cancelar</button>
-          <button type="submit" class="btn-primary">Salvar Valores</button>
-        </div>
-      </form>
+      <div id="review-list"></div>
     </div>
   </div>
 
   <!-- Modal de Publicação (apenas Link) -->
   <div class="modal-overlay" id="publish-modal">
-    <div class="modal">
+    <div class="modal" style="max-width: 580px;">
       <div class="modal-header">
         <h2>Publicar Aplicativo por Link</h2>
         <button class="btn-secondary" onclick="closePublishModal()">✕</button>
@@ -502,32 +552,23 @@
 
         <div class="form-row" style="grid-template-columns: 1fr 1fr;">
           <div class="form-group">
-            <label>Tipo de Criador</label>
-            <select id="app-publisher-type">
-              <option value="external">Criador Externo (Período grátis → Taxa)</option>
-              <option value="owner">Dono da Loja (Isento)</option>
-            </select>
-          </div>
-          <div class="form-group">
             <label>Nome / Contacto do Criador</label>
-            <input type="text" id="app-author" placeholder="Ex: Dev Maputo / 84xxxxxxx" required />
-          </div>
-        </div>
-
-        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="form-group">
-            <label>Categoria</label>
-            <select id="app-category">
-              <option value="Jogos">Jogos</option>
-              <option value="Lógica">Lógica</option>
-              <option value="Ferramentas">Ferramentas</option>
-              <option value="Educação">Educação</option>
-            </select>
+            <input type="text" id="app-author" placeholder="Ex: Dev Maputo" required />
           </div>
           <div class="form-group">
             <label>Versão</label>
             <input type="text" id="app-version" value="v1.0" required />
           </div>
+        </div>
+
+        <div class="form-group">
+          <label>Categoria</label>
+          <select id="app-category">
+            <option value="Jogos">Jogos</option>
+            <option value="Lógica">Lógica</option>
+            <option value="Ferramentas">Ferramentas</option>
+            <option value="Educação">Educação</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -542,49 +583,13 @@
 
         <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
           <button type="button" class="btn-secondary" onclick="closePublishModal()">Cancelar</button>
-          <button type="submit" class="btn-primary">Publicar na Loja</button>
+          <button type="submit" class="btn-primary">Enviar para Revisão</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal de Cobrança e Códigos de Confirmação -->
-  <div class="modal-overlay" id="billing-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>💳 Cobrança e-Mola & Código de Permissão</h2>
-        <button class="btn-secondary" onclick="closeBillingModal()">✕</button>
-      </div>
-
-      <div class="info-box" id="billing-policy-box"></div>
-
-      <div class="form-group">
-        <label>Selecionar Aplicativo</label>
-        <select id="billing-app-select" onchange="updateBillingView()"></select>
-      </div>
-
-      <div id="billing-status-box" class="info-box"></div>
-
-      <div class="form-group">
-        <label>1. Gerar Código de Confirmação</label>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-warning" onclick="generateConfirmationCode()">Gerar Código</button>
-          <button type="button" class="btn-secondary" onclick="simulateCycleExpiry()">Simular Vencimento (Teste)</button>
-        </div>
-        <div id="generated-code-output"></div>
-      </div>
-
-      <div class="form-group">
-        <label>2. Validar Código e Confirmar Permissão</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="confirm-code-input" placeholder="Ex: EMOLA-8622-XXXX" />
-          <button type="button" class="btn-primary" onclick="confirmAppPermission()">Confirmar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal para Executar o App -->
+  <!-- Modal Player -->
   <div class="modal-overlay" id="player-modal">
     <div class="modal player-modal">
       <div class="modal-header" style="margin-bottom: 12px;">
@@ -597,45 +602,32 @@
 
   <script>
     const ADMIN_ACCESS_CODE = "Euamojeova2027";
-    const APPS_STORAGE_KEY = "minha_app_store_links_v1";
-    const SETTINGS_STORAGE_KEY = "minha_app_store_settings_v1";
-    const DAY_MS = 24 * 60 * 60 * 1000;
+    const APPS_STORAGE_KEY = "minha_app_store_free_v1";
 
-    const defaultSettings = {
-      feeMt: 500,
-      emolaNumber: "862272703",
-      freeMonths: 10,
-      cycleYears: 10
-    };
-
-    function loadSettings() {
-      try {
-        const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-        if (!raw) return { ...defaultSettings };
-        const parsed = JSON.parse(raw);
-        return {
-          feeMt: Number.isFinite(Number(parsed.feeMt)) ? Math.max(0, Number(parsed.feeMt)) : defaultSettings.feeMt,
-          emolaNumber: String(parsed.emolaNumber || defaultSettings.emolaNumber).trim(),
-          freeMonths: Number.isFinite(Number(parsed.freeMonths)) ? Math.max(0, Number(parsed.freeMonths)) : defaultSettings.freeMonths,
-          cycleYears: Number.isFinite(Number(parsed.cycleYears)) ? Math.max(1, Number(parsed.cycleYears)) : defaultSettings.cycleYears
-        };
-      } catch {
-        return { ...defaultSettings };
+    const defaultApps = [
+      {
+        id: "cronos-01",
+        icon: "⏳",
+        name: "O Código de Cronos",
+        author: "Equipe Oficial",
+        category: "Lógica",
+        version: "v1.0",
+        desc: "Jogo enigmático de 5 fases para estimular o raciocínio lógico e pensamento lateral.",
+        url: "https://example.com/codigo-de-cronos",
+        status: "approved"
+      },
+      {
+        id: "calc-02",
+        icon: "🧮",
+        name: "Calculadora Rápida",
+        author: "Comunidade",
+        category: "Ferramentas",
+        version: "v1.2",
+        desc: "Calculadora leve e instantânea para cálculos matemáticos do dia a dia.",
+        url: "https://example.com/calculadora-rapida",
+        status: "approved"
       }
-    }
-
-    let settings = loadSettings();
-    let isAdminAuthenticated = false;
-
-    function saveSettings() {
-      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
-    }
-
-    function addMonths(date, months) {
-      const d = new Date(date);
-      d.setMonth(d.getMonth() + months);
-      return d.getTime();
-    }
+    ];
 
     function escapeHtml(str = "") {
       return String(str)
@@ -655,40 +647,6 @@
       }
     }
 
-    const now = Date.now();
-    const defaultApps = [
-      {
-        id: "cronos-01",
-        icon: "⏳",
-        name: "O Código de Cronos",
-        author: "Equipe Oficial",
-        publisherType: "owner",
-        category: "Lógica",
-        version: "v1.0",
-        desc: "Jogo enigmático de 5 fases para estimular o raciocínio lógico e pensamento lateral.",
-        url: "https://example.com/codigo-de-cronos",
-        createdAt: now,
-        freeUntil: addMonths(now, settings.freeMonths),
-        paidUntil: null,
-        pendingCode: null
-      },
-      {
-        id: "calc-02",
-        icon: "🧮",
-        name: "Calculadora Rápida",
-        author: "Comunidade",
-        publisherType: "external",
-        category: "Ferramentas",
-        version: "v1.2",
-        desc: "Calculadora leve e instantânea para cálculos matemáticos do dia a dia.",
-        url: "https://example.com/calculadora-rapida",
-        createdAt: now,
-        freeUntil: addMonths(now, settings.freeMonths),
-        paidUntil: null,
-        pendingCode: null
-      }
-    ];
-
     function loadApps() {
       try {
         const raw = localStorage.getItem(APPS_STORAGE_KEY);
@@ -703,146 +661,38 @@
     let apps = loadApps();
     let activeCategory = "Todos";
     let searchQuery = "";
+    let isAdminAuthenticated = false;
 
     function saveApps() {
       localStorage.setItem(APPS_STORAGE_KEY, JSON.stringify(apps));
     }
 
-    function renderPolicyTexts() {
-      document.getElementById("header-billing-info").textContent =
-        `Plataforma de Apps • e-Mola: ${settings.emolaNumber}`;
-
-      document.getElementById("policy-banner").innerHTML = `
-        <div>
-          <strong>Política de Publicação:</strong> Publicação apenas por <strong>link (URL)</strong>. Criadores externos têm <strong>${settings.freeMonths} meses grátis</strong>; após o ciclo (até <strong>${settings.cycleYears} anos</strong>), taxa de <strong>${settings.feeMt} MT</strong> via <strong>e-Mola ${escapeHtml(settings.emolaNumber)}</strong>.
-        </div>
-        <span id="store-stats" style="color: var(--muted); font-size: 0.82rem;"></span>
-      `;
-
-      document.getElementById("billing-policy-box").innerHTML = `
-        <div><strong>Conta e-Mola oficial:</strong> <code>${escapeHtml(settings.emolaNumber)}</code></div>
-        <div><strong>Taxa após carência:</strong> <code>${settings.feeMt} MT</code></div>
-        <div><strong>Carência inicial:</strong> <code>${settings.freeMonths} meses gratuitos</code> (validade após pagamento: <code>${settings.cycleYears} anos</code>).</div>
-      `;
+    function showWelcome() {
+      const toast = document.getElementById("welcome-toast");
+      requestAnimationFrame(() => toast.classList.add("show"));
+      setTimeout(() => dismissWelcome(), 7000);
     }
 
-    // Autenticação Admin
-    function openAdminGate() {
-      if (isAdminAuthenticated) {
-        openAdminPanelModal();
-        return;
-      }
-      document.getElementById("admin-code-input").value = "";
-      document.getElementById("admin-auth-modal").classList.add("open");
-      document.getElementById("admin-code-input").focus();
+    function dismissWelcome() {
+      document.getElementById("welcome-toast").classList.remove("show");
     }
 
-    function closeAdminAuthModal() {
-      document.getElementById("admin-auth-modal").classList.remove("open");
-    }
-
-    document.getElementById("admin-auth-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("admin-code-input").value;
-      if (input !== ADMIN_ACCESS_CODE) {
-        alert("Código incorreto. Acesso negado.");
-        return;
-      }
-      isAdminAuthenticated = true;
-      closeAdminAuthModal();
-      openAdminPanelModal();
-    });
-
-    function openAdminPanelModal() {
-      if (!isAdminAuthenticated) {
-        openAdminGate();
-        return;
-      }
-      document.getElementById("cfg-fee-mt").value = settings.feeMt;
-      document.getElementById("cfg-emola").value = settings.emolaNumber;
-      document.getElementById("cfg-free-months").value = settings.freeMonths;
-      document.getElementById("cfg-cycle-years").value = settings.cycleYears;
-      document.getElementById("admin-panel-modal").classList.add("open");
-    }
-
-    function closeAdminPanelModal() {
-      document.getElementById("admin-panel-modal").classList.remove("open");
-    }
-
-    function lockAdminSession() {
-      isAdminAuthenticated = false;
-      closeAdminPanelModal();
-    }
-
-    document.getElementById("admin-settings-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isAdminAuthenticated) {
-        alert("Sessão expirada. Digite o código novamente.");
-        closeAdminPanelModal();
-        return;
-      }
-
-      const feeMt = Number(document.getElementById("cfg-fee-mt").value);
-      const emolaNumber = document.getElementById("cfg-emola").value.trim();
-      const freeMonths = Number(document.getElementById("cfg-free-months").value);
-      const cycleYears = Number(document.getElementById("cfg-cycle-years").value);
-
-      if (!Number.isFinite(feeMt) || feeMt < 0 || !emolaNumber) {
-        alert("Informe um valor válido e uma conta e-Mola.");
-        return;
-      }
-
-      settings = {
-        feeMt,
-        emolaNumber,
-        freeMonths: Math.max(0, Math.floor(freeMonths)),
-        cycleYears: Math.max(1, Math.floor(cycleYears))
-      };
-
-      saveSettings();
-      renderPolicyTexts();
-      renderApps();
-      updateBillingView();
-      closeAdminPanelModal();
-      alert("Valores atualizados com sucesso!");
-    });
-
-    function getAppAccessStatus(app) {
-      if (app.publisherType === "owner") {
-        return { allowed: true, label: "Oficial", css: "status-free", detail: "Isento de taxa" };
-      }
-      const current = Date.now();
-      if (app.paidUntil && current <= app.paidUntil) {
-        return {
-          allowed: true,
-          label: "Ativo (Pago)",
-          css: "status-paid",
-          detail: `Válido até ${new Date(app.paidUntil).toLocaleDateString("pt-MZ")}`
-        };
-      }
-      if (app.freeUntil && current <= app.freeUntil) {
-        return {
-          allowed: true,
-          label: `${settings.freeMonths} Meses Grátis`,
-          css: "status-free",
-          detail: `Grátis até ${new Date(app.freeUntil).toLocaleDateString("pt-MZ")}`
-        };
-      }
-      return {
-        allowed: false,
-        label: `Taxa ${settings.feeMt} MT Pendente`,
-        css: "status-expired",
-        detail: `Pague ${settings.feeMt} MT no e-Mola ${settings.emolaNumber}`
-      };
+    function statusMeta(status) {
+      if (status === "approved") return { label: "Aprovado", css: "status-approved" };
+      if (status === "rejected") return { label: "Rejeitado", css: "status-rejected" };
+      return { label: "Em Revisão", css: "status-pending" };
     }
 
     function renderApps() {
-      renderPolicyTexts();
       const grid = document.getElementById("apps-grid");
       const stats = document.getElementById("store-stats");
       grid.innerHTML = "";
 
-      const filtered = apps.filter(app => {
+      const approvedApps = apps.filter(a => a.status === "approved");
+      const pendingCount = apps.filter(a => a.status === "pending").length;
+      stats.textContent = `${approvedApps.length} aprovados • ${pendingCount} em revisão`;
+
+      const filtered = approvedApps.filter(app => {
         const matchCat = activeCategory === "Todos" || app.category === activeCategory;
         const matchSearch =
           app.name.toLowerCase().includes(searchQuery) ||
@@ -851,22 +701,17 @@
         return matchCat && matchSearch;
       });
 
-      const pendingCount = apps.filter(a => !getAppAccessStatus(a).allowed).length;
-      if (stats) {
-        stats.textContent = `${apps.length} apps • ${pendingCount} pendente(s) de taxa`;
-      }
-
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <h3>Nenhum aplicativo encontrado</h3>
-            <p style="margin-top:8px;">Clique em <b>"+ Publicar App"</b> para adicionar um link.</p>
+            <h3>Nenhum aplicativo aprovado encontrado</h3>
+            <p style="margin-top:8px;">Clique em <b>"+ Publicar App"</b> para enviar um link gratuito para revisão.</p>
           </div>`;
         return;
       }
 
       filtered.forEach(app => {
-        const status = getAppAccessStatus(app);
+        const meta = statusMeta(app.status);
         const card = document.createElement("div");
         card.className = "app-card";
         card.innerHTML = `
@@ -877,21 +722,16 @@
                 <h3>${escapeHtml(app.name)}</h3>
                 <div class="app-tags">
                   <span class="tag-cat">${escapeHtml(app.category)}</span>
-                  <span class="tag-status ${status.css}">${escapeHtml(status.label)}</span>
+                  <span class="tag-status ${meta.css}">${meta.label}</span>
                   <span>${escapeHtml(app.version)}</span>
                 </div>
               </div>
             </div>
             <p class="app-desc">${escapeHtml(app.desc)}</p>
-            <div class="app-author">Criador: <b>${escapeHtml(app.author || "Anónimo")}</b> • ${escapeHtml(status.detail)}</div>
+            <div class="app-author">Criador: <b>${escapeHtml(app.author || "Anónimo")}</b></div>
           </div>
           <div class="app-footer">
-            ${
-              status.allowed
-                ? `<button class="btn-open" onclick="launchApp('${app.id}')">▶ Abrir App</button>`
-                : `<button class="btn-warning" style="flex:1" onclick="openBillingModal('${app.id}')">💳 Pagar ${settings.feeMt} MT / Código</button>`
-            }
-            <button class="btn-danger" onclick="deleteApp('${app.id}')" title="Remover aplicativo">🗑️</button>
+            <button class="btn-open" onclick="launchApp('${app.id}')">▶ Abrir App</button>
           </div>
         `;
         grid.appendChild(card);
@@ -899,24 +739,14 @@
     }
 
     function launchApp(id) {
-      const app = apps.find(a => a.id === id);
-      if (!app) return;
-
-      const status = getAppAccessStatus(app);
-      if (!status.allowed) {
-        openBillingModal(id);
+      const app = apps.find(a => a.id === id && a.status === "approved");
+      if (!app || !isSafeUrl(app.url)) {
+        alert("Link inválido ou aplicativo indisponível.");
         return;
       }
-
-      if (!isSafeUrl(app.url)) {
-        alert("Link inválido. Use apenas URLs http:// ou https://.");
-        return;
-      }
-
       const modal = document.getElementById("player-modal");
       const frame = document.getElementById("player-frame");
       document.getElementById("player-title").textContent = `${app.icon} ${app.name} (${app.version})`;
-      frame.removeAttribute("srcdoc");
       frame.src = app.url;
       modal.classList.add("open");
     }
@@ -939,138 +769,127 @@
 
     document.getElementById("publish-form").addEventListener("submit", (e) => {
       e.preventDefault();
-
       const url = document.getElementById("app-url").value.trim();
       if (!isSafeUrl(url)) {
-        alert("Por favor, insira um link válido começando com https:// ou http://.");
+        alert("Insira um link válido começando com https:// ou http://.");
         return;
       }
 
-      const createdAt = Date.now();
       const newApp = {
-        id: "app-" + createdAt,
+        id: "app-" + Date.now(),
         icon: document.getElementById("app-icon").value.trim() || "📦",
         name: document.getElementById("app-name").value.trim(),
-        author: document.getElementById("app-author").value.trim() || "Criador Externo",
-        publisherType: document.getElementById("app-publisher-type").value,
+        author: document.getElementById("app-author").value.trim() || "Criador",
         category: document.getElementById("app-category").value,
         version: document.getElementById("app-version").value.trim() || "v1.0",
         desc: document.getElementById("app-desc").value.trim(),
         url,
-        createdAt,
-        freeUntil: addMonths(createdAt, settings.freeMonths),
-        paidUntil: null,
-        pendingCode: null
+        status: "pending"
       };
 
       apps.unshift(newApp);
       saveApps();
       renderApps();
       closePublishModal();
+      alert("Aplicativo enviado gratuitamente! Ele ficará em revisão até aprovação do administrador.");
     });
 
-    function deleteApp(id) {
-      if (confirm("Tem certeza que deseja remover este aplicativo da loja?")) {
-        apps = apps.filter(a => a.id !== id);
-        saveApps();
-        renderApps();
+    // Revisão Admin
+    function openAdminGate() {
+      if (isAdminAuthenticated) {
+        openAdminPanelModal();
+        return;
       }
+      document.getElementById("admin-code-input").value = "";
+      document.getElementById("admin-auth-modal").classList.add("open");
+      document.getElementById("admin-code-input").focus();
     }
 
-    function openBillingModal(selectedId = null) {
-      renderPolicyTexts();
-      const select = document.getElementById("billing-app-select");
-      select.innerHTML = apps.map(app =>
-        `<option value="${app.id}">${escapeHtml(app.icon)} ${escapeHtml(app.name)} (${escapeHtml(app.author || "Sem autor")})</option>`
-      ).join("");
+    function closeAdminAuthModal() {
+      document.getElementById("admin-auth-modal").classList.remove("open");
+    }
 
-      if (selectedId && apps.some(a => a.id === selectedId)) {
-        select.value = selectedId;
+    document.getElementById("admin-auth-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("admin-code-input").value !== ADMIN_ACCESS_CODE) {
+        alert("Código incorreto.");
+        return;
       }
+      isAdminAuthenticated = true;
+      closeAdminAuthModal();
+      openAdminPanelModal();
+    });
 
-      document.getElementById("confirm-code-input").value = "";
-      document.getElementById("generated-code-output").innerHTML = "";
-      updateBillingView();
-      document.getElementById("billing-modal").classList.add("open");
+    function openAdminPanelModal() {
+      if (!isAdminAuthenticated) return openAdminGate();
+      renderReviewList();
+      document.getElementById("admin-panel-modal").classList.add("open");
     }
 
-    function closeBillingModal() {
-      document.getElementById("billing-modal").classList.remove("open");
+    function closeAdminPanelModal() {
+      document.getElementById("admin-panel-modal").classList.remove("open");
     }
 
-    function updateBillingView() {
-      const id = document.getElementById("billing-app-select").value;
-      const app = apps.find(a => a.id === id);
-      const box = document.getElementById("billing-status-box");
-      if (!app || !box) return;
-
-      const status = getAppAccessStatus(app);
-      box.innerHTML = `
-        <div><strong>App:</strong> ${escapeHtml(app.name)}</div>
-        <div><strong>Link:</strong> <code>${escapeHtml(app.url)}</code></div>
-        <div><strong>Status atual:</strong> <span class="tag-status ${status.css}">${escapeHtml(status.label)}</span></div>
-        <div><strong>Detalhes:</strong> ${escapeHtml(status.detail)}</div>
-        <div><strong>Código pendente:</strong> <code>${escapeHtml(app.pendingCode || "Nenhum gerado")}</code></div>
-      `;
+    function lockAdminSession() {
+      isAdminAuthenticated = false;
+      closeAdminPanelModal();
     }
 
-    function generateConfirmationCode() {
-      const id = document.getElementById("billing-app-select").value;
-      const app = apps.find(a => a.id === id);
-      if (!app) return;
-
-      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-      const suffix = app.id.slice(-3).toUpperCase();
-      const prefix = settings.emolaNumber.slice(0, 4) || "EMOLA";
-      const code = `EMOLA-${prefix}-${rand}-${suffix}`;
-
-      app.pendingCode = code;
-      saveApps();
-      updateBillingView();
-
-      document.getElementById("generated-code-output").innerHTML = `
-        <div class="code-badge">${escapeHtml(code)}</div>
-        <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
-          Envie/confirme o pagamento de <b>${settings.feeMt} MT</b> para <b>${escapeHtml(settings.emolaNumber)}</b> e valide este código abaixo.
-        </div>
-      `;
-    }
-
-    function simulateCycleExpiry() {
-      const id = document.getElementById("billing-app-select").value;
-      const app = apps.find(a => a.id === id);
-      if (!app) return;
-
-      app.publisherType = "external";
-      app.freeUntil = Date.now() - DAY_MS;
-      app.paidUntil = Date.now() - DAY_MS;
-      saveApps();
-      renderApps();
-      updateBillingView();
-    }
-
-    function confirmAppPermission() {
-      const id = document.getElementById("billing-app-select").value;
-      const app = apps.find(a => a.id === id);
-      const inputCode = document.getElementById("confirm-code-input").value.trim().toUpperCase();
-      if (!app) return;
-
-      if (!app.pendingCode || inputCode !== app.pendingCode) {
-        alert("Código de confirmação inválido. Gere um código primeiro e confira os caracteres.");
+    function renderReviewList() {
+      const container = document.getElementById("review-list");
+      if (!apps.length) {
+        container.innerHTML = `<p style="color:var(--muted);">Nenhum aplicativo cadastrado.</p>`;
         return;
       }
 
-      const cycleDays = settings.cycleYears * 365;
-      app.paidUntil = Date.now() + (cycleDays * DAY_MS);
-      app.pendingCode = null;
+      container.innerHTML = apps.map(app => {
+        const meta = statusMeta(app.status);
+        return `
+          <div class="review-item">
+            <div style="min-width: 220px; flex: 1;">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="font-size:1.3rem;">${escapeHtml(app.icon)}</span>
+                <strong>${escapeHtml(app.name)}</strong>
+                <span class="tag-status ${meta.css}">${meta.label}</span>
+              </div>
+              <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
+                Criador: ${escapeHtml(app.author)} • ${escapeHtml(app.category)}
+              </div>
+              <div style="font-size:0.8rem; color:#7dd3fc; word-break:break-all; margin-top:2px;">
+                ${escapeHtml(app.url)}
+              </div>
+            </div>
+            <div class="review-actions">
+              <button class="btn-success" onclick="setAppStatus('${app.id}', 'approved')">Aprovar</button>
+              <button class="btn-warning" onclick="setAppStatus('${app.id}', 'rejected')">Rejeitar</button>
+              <button class="btn-danger" onclick="deleteApp('${app.id}')">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setAppStatus(id, status) {
+      if (!isAdminAuthenticated) return;
+      const app = apps.find(a => a.id === id);
+      if (!app) return;
+      app.status = status;
       saveApps();
       renderApps();
-      updateBillingView();
-      alert(`Permissão confirmada para "${app.name}"! Taxa de ${settings.feeMt} MT registada.`);
+      renderReviewList();
+    }
+
+    function deleteApp(id) {
+      if (!isAdminAuthenticated) return;
+      if (!confirm("Excluir este aplicativo definitivamente?")) return;
+      apps = apps.filter(a => a.id !== id);
+      saveApps();
+      renderApps();
+      renderReviewList();
     }
 
     function exportApps() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ settings, apps }, null, 2));
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(apps, null, 2));
       const dl = document.createElement("a");
       dl.setAttribute("href", dataStr);
       dl.setAttribute("download", "minha-app-store-backup.json");
@@ -1085,7 +904,6 @@
     document.getElementById("category-bar").addEventListener("click", (e) => {
       const pill = e.target.closest(".cat-pill");
       if (!pill) return;
-
       document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       activeCategory = pill.dataset.cat;
@@ -1093,6 +911,7 @@
     });
 
     renderApps();
+    showWelcome();
   </script>
 </body>
 </html>
